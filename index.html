@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>for praju</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="sky"></canvas>
+  <button id="snow-btn" class="snow-btn">snow: on</button>
+  <audio id="bg-audio" src="last-christmas.mp3" loop preload="auto"></audio>
+
+  <main class="box" id="cover">
+    <svg class="tree" viewBox="0 0 100 116" width="76" height="88" aria-hidden="true">
+      <polygon points="50,10 26,46 74,46" fill="#3a6b7c"/>
+      <polygon points="50,30 18,74 82,74" fill="#2e5666"/>
+      <polygon points="50,52 10,102 90,102" fill="#234352"/>
+      <rect x="44" y="102" width="12" height="12" fill="#4f3d33"/>
+      <circle class="bulb" cx="50" cy="9" r="3.5"/>
+      <circle class="bulb" cx="40" cy="39" r="2.2"/>
+      <circle class="bulb alt" cx="60" cy="42" r="2.2"/>
+      <circle class="bulb alt" cx="32" cy="64" r="2.2"/>
+      <circle class="bulb" cx="54" cy="62" r="2.2"/>
+      <circle class="bulb alt" cx="68" cy="70" r="2.2"/>
+      <circle class="bulb" cx="26" cy="94" r="2.2"/>
+      <circle class="bulb alt" cx="52" cy="91" r="2.2"/>
+      <circle class="bulb" cx="74" cy="95" r="2.2"/>
+    </svg>
+
+    <h1>merry christmas</h1>
+    <p class="sub">dec 25, 2026 — for praju</p>
+    <button id="open-btn" class="open-btn">open your gift</button>
+  </main>
+
+  <main class="box hidden" id="app">
+    <header>
+      <span class="brand">for praju</span>
+      <span class="date">dec 25</span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="gifts">gifts</button>
+      <button class="tab" data-tab="letter">letter</button>
+      <button class="tab" data-tab="music">music</button>
+    </nav>
+
+    <section class="panel" id="tab-gifts">
+      <div class="row">
+        <h2>under the tree</h2>
+        <span class="meta"><span id="count">0</span>/4</span>
+      </div>
+      <div class="bar"><div id="bar-fill"></div></div>
+
+      <div class="gifts">
+        <button class="gift" data-id="1">gift 01 <span>open</span></button>
+        <button class="gift" data-id="2">gift 02 <span>open</span></button>
+        <button class="gift" data-id="3">gift 03 <span>open</span></button>
+        <button class="gift" data-id="4">gift 04 <span>open</span></button>
+      </div>
+
+      <div id="note" class="note hidden"></div>
+      <p id="done" class="done hidden">you opened all of them ❤️ merry christmas</p>
+    </section>
+
+    <section class="panel hidden" id="tab-letter">
+      <h2>for you</h2>
+      <div class="letter">
+        <p>dear praju,</p>
+        <p>i'm not really the best at saying stuff like this, but i wanted you to know how much you mean to me. this is just a small gift on christmas to show you how much i love you.</p>
+        <p>even though we aren't always beside each other irl, this relationship means a lot to me. i love you to an extent i cannot explain. whenever i think of you, i feel extreme joy and warmth. i just wanted you to know this.</p>
+        <p class="sign">— your beloved reet</p>
+      </div>
+
+      <div class="gallery">
+        <p class="label">my favorite view</p>
+        <div class="photos">
+          <button class="photo" data-label="praju1.jpg" data-caption="pretty as always">
+            <img src="praju1.jpg" alt="praju">
+            <span>01</span>
+          </button>
+          <button class="photo" data-label="praju3.jpg" data-caption="my favorite photo of you">
+            <img src="praju3.jpg" alt="praju">
+            <span>02</span>
+          </button>
+          <button class="photo" data-label="praju2.jpg" data-caption="i love this sm">
+            <img src="praju2.jpg" alt="praju">
+            <span>03</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="tab-music">
+      <h2>songs for you</h2>
+      <div class="player">
+        <div class="np">
+          <span class="eq" id="eq"><i></i><i></i><i></i></span>
+          <span id="now-playing">after the storm — kali uchis</span>
+        </div>
+        <audio id="audio" controls></audio>
+      </div>
+
+      <div class="tracks">
+        <button class="track active" data-src="after-the-storm.mp3" data-title="after the storm — kali uchis" data-start="16">
+          <span>01. after the storm — kali uchis</span>
+          <span class="ind">›</span>
+        </button>
+        <button class="track" data-src="double apple.mp3" data-title="double apple — they are gutting a body of water" data-start="0">
+          <span>02. double apple — they are gutting a body of water</span>
+          <span class="ind">›</span>
+        </button>
+        <button class="track" data-src="Cherry Coke.mp3" data-title="cherry coke — better than this" data-start="0">
+          <span>03. cherry coke — better than this</span>
+          <span class="ind">›</span>
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <span>dec 25, 2026</span>
+      <button id="reset" class="reset">reset</button>
+    </footer>
+  </main>
+
+  <div id="lightbox" class="lightbox hidden">
+    <div class="lb-card">
+      <div id="lb-img" class="lb-img"></div>
+      <p id="lb-cap"></p>
+      <div class="lb-btns">
+        <button id="prev">prev</button>
+        <button id="close">close</button>
+        <button id="next">next</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
