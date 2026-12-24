@@ -3,51 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>for praju ♡</title>
+  <title>for praju</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <canvas id="sky"></canvas>
-  <div class="moon"></div>
-
   <button id="snow-btn" class="snow-btn">snow: on</button>
+  <audio id="bg-audio" src="last-christmas.mp3" loop preload="auto"></audio>
 
-  <main class="card" id="cover">
-    <svg class="tree" viewBox="0 0 120 140" width="96" height="112">
-      <polygon points="60,12 30,55 90,55" fill="#1e4d3a"/>
-      <polygon points="60,36 22,85 98,85" fill="#173d2e"/>
-      <polygon points="60,62 14,116 106,116" fill="#102d22"/>
-      <rect x="52" y="116" width="16" height="18" rx="2" fill="#4f3324"/>
-      <circle class="star" cx="60" cy="10" r="5.5" fill="#ffe296"/>
-      <circle class="light" cx="48" cy="48" r="2.6"/>
-      <circle class="light pink" cx="72" cy="52" r="2.6"/>
-      <circle class="light blue" cx="42" cy="76" r="2.6"/>
-      <circle class="light" cx="62" cy="72" r="2.6"/>
-      <circle class="light pink" cx="78" cy="80" r="2.6"/>
-      <circle class="light blue" cx="35" cy="106" r="2.6"/>
-      <circle class="light" cx="58" cy="102" r="2.6"/>
-      <circle class="light pink" cx="84" cy="108" r="2.6"/>
+  <main class="box" id="cover">
+    <svg class="tree" viewBox="0 0 100 116" width="76" height="88" aria-hidden="true">
+      <polygon points="50,10 26,46 74,46" fill="#3a6b7c"/>
+      <polygon points="50,30 18,74 82,74" fill="#2e5666"/>
+      <polygon points="50,52 10,102 90,102" fill="#234352"/>
+      <rect x="44" y="102" width="12" height="12" fill="#4f3d33"/>
+      <circle class="bulb" cx="50" cy="9" r="3.5"/>
+      <circle class="bulb" cx="40" cy="39" r="2.2"/>
+      <circle class="bulb alt" cx="60" cy="42" r="2.2"/>
+      <circle class="bulb alt" cx="32" cy="64" r="2.2"/>
+      <circle class="bulb" cx="54" cy="62" r="2.2"/>
+      <circle class="bulb alt" cx="68" cy="70" r="2.2"/>
+      <circle class="bulb" cx="26" cy="94" r="2.2"/>
+      <circle class="bulb alt" cx="52" cy="91" r="2.2"/>
+      <circle class="bulb" cx="74" cy="95" r="2.2"/>
     </svg>
 
     <h1>merry christmas</h1>
-    <div class="pill">dec 25, 2026 · for praju ♡</div><br>
-
-    <button id="open-btn" class="open-btn">
-      <span>open your gift</span>
-    </button>
+    <p class="sub">dec 25, 2026 — for praju</p>
+    <button id="open-btn" class="open-btn">open your gift</button>
   </main>
 
-  <main class="card hidden" id="app">
-    <div class="topbar">
-      <div class="dots">
-        <span class="dot r"></span>
-        <span class="dot y"></span>
-        <span class="dot g"></span>
-      </div>
-      <span>~/for-praju</span>
-      <span>dec 25</span>
-    </div>
+  <main class="box hidden" id="app">
+    <header>
+      <span class="brand">for praju</span>
+      <span class="date">dec 25</span>
+    </header>
 
     <nav class="tabs">
       <button class="tab active" data-tab="gifts">gifts</button>
@@ -56,20 +47,21 @@
     </nav>
 
     <section class="panel" id="tab-gifts">
-      <h2>under the tree</h2>
-      <p class="sub"><span id="count">0</span> / 4 opened</p>
-
+      <div class="row">
+        <h2>under the tree</h2>
+        <span class="meta"><span id="count">0</span>/4</span>
+      </div>
       <div class="bar"><div id="bar-fill"></div></div>
 
       <div class="gifts">
-        <button class="gift" data-id="1"><span>🎁</span>gift 01</button>
-        <button class="gift" data-id="2"><span>🎀</span>gift 02</button>
-        <button class="gift" data-id="3"><span>✨</span>gift 03</button>
-        <button class="gift" data-id="4"><span>💌</span>gift 04</button>
+        <button class="gift" data-id="1">gift 01 <span>open</span></button>
+        <button class="gift" data-id="2">gift 02 <span>open</span></button>
+        <button class="gift" data-id="3">gift 03 <span>open</span></button>
+        <button class="gift" data-id="4">gift 04 <span>open</span></button>
       </div>
 
       <div id="note" class="note hidden"></div>
-      <div id="done" class="done hidden">you opened all of them ❤️ merry christmas</div>
+      <p id="done" class="done hidden">you opened all of them ❤️ merry christmas</p>
     </section>
 
     <section class="panel hidden" id="tab-letter">
@@ -81,19 +73,19 @@
         <p class="sign">— your beloved reet</p>
       </div>
 
-      <div class="photos-wrap">
-        <p class="photos-title">my favorite view</p>
+      <div class="gallery">
+        <p class="label">my favorite view</p>
         <div class="photos">
           <button class="photo" data-label="praju1.jpg" data-caption="pretty as always">
-            <img src="praju1.jpg" class="slot" alt="praju">
+            <img src="praju1.jpg" alt="praju">
             <span>01</span>
           </button>
           <button class="photo" data-label="praju3.jpg" data-caption="my favorite photo of you">
-            <img src="praju3.jpg" class="slot" alt="praju">
+            <img src="praju3.jpg" alt="praju">
             <span>02</span>
           </button>
           <button class="photo" data-label="praju2.jpg" data-caption="i love this sm">
-            <img src="praju2.jpg" class="slot" alt="praju">
+            <img src="praju2.jpg" alt="praju">
             <span>03</span>
           </button>
         </div>
@@ -102,11 +94,10 @@
 
     <section class="panel hidden" id="tab-music">
       <h2>songs for you</h2>
-
       <div class="player">
         <div class="np">
           <span class="eq" id="eq"><i></i><i></i><i></i></span>
-          <p id="now-playing">after the storm — kali uchis</p>
+          <span id="now-playing">after the storm — kali uchis</span>
         </div>
         <audio id="audio" controls></audio>
       </div>
@@ -114,15 +105,15 @@
       <div class="tracks">
         <button class="track active" data-src="after-the-storm.mp3" data-title="after the storm — kali uchis" data-start="16">
           <span>01. after the storm — kali uchis</span>
-          <span class="mark">♪</span>
+          <span class="ind">›</span>
         </button>
         <button class="track" data-src="double apple.mp3" data-title="double apple — they are gutting a body of water" data-start="0">
           <span>02. double apple — they are gutting a body of water</span>
-          <span class="mark">♪</span>
+          <span class="ind">›</span>
         </button>
         <button class="track" data-src="Cherry Coke.mp3" data-title="cherry coke — better than this" data-start="0">
           <span>03. cherry coke — better than this</span>
-          <span class="mark">♪</span>
+          <span class="ind">›</span>
         </button>
       </div>
     </section>
@@ -138,18 +129,11 @@
       <div id="lb-img" class="lb-img"></div>
       <p id="lb-cap"></p>
       <div class="lb-btns">
-        <button id="prev">←</button>
+        <button id="prev">prev</button>
         <button id="close">close</button>
-        <button id="next">→</button>
+        <button id="next">next</button>
       </div>
     </div>
-  </div>
-
-  <div class="horizon">
-    <svg viewBox="0 0 1200 180" preserveAspectRatio="none">
-      <path d="M0,180 L0,130 L40,80 L80,130 L110,95 L150,140 L190,65 L240,140 L290,90 L330,135 L380,55 L430,135 L480,95 L530,140 L580,70 L640,140 L690,85 L740,135 L790,50 L840,135 L900,90 L950,138 L1010,65 L1060,135 L1120,88 L1160,130 L1200,95 L1200,180 Z" fill="#0d1b1e"/>
-      <path d="M0,180 L0,150 L55,105 L110,155 L170,115 L220,155 L280,100 L340,160 L410,110 L470,155 L540,95 L610,158 L670,112 L730,155 L800,102 L860,158 L920,115 L980,155 L1050,100 L1110,155 L1160,118 L1200,150 L1200,180 Z" fill="#070e12"/>
-    </svg>
   </div>
 
   <script src="script.js"></script>
