@@ -1,9 +1,47 @@
 const cover = document.getElementById("cover");
 const app = document.getElementById("app");
+const bgAudio = document.getElementById("bg-audio");
+
+let bgFadeTimer;
+let fadeTimer;
+let musicStarted = false;
+
+function fadeOutBg(duration = 800) {
+  clearInterval(bgFadeTimer);
+  if (bgAudio.paused) return;
+  const step = 0.08;
+  bgFadeTimer = setInterval(() => {
+    if (bgAudio.volume - step <= 0) {
+      bgAudio.volume = 0;
+      bgAudio.pause();
+      clearInterval(bgFadeTimer);
+    } else {
+      bgAudio.volume -= step;
+    }
+  }, duration * step);
+}
+
+function fadeIn(el, timerRef, target = 1, duration = 2000) {
+  clearInterval(timerRef);
+  el.volume = 0;
+  const step = 0.04;
+  return setInterval(() => {
+    if (el.volume + step >= target) {
+      el.volume = target;
+      clearInterval(fadeTimer);
+      clearInterval(bgFadeTimer);
+    } else {
+      el.volume += step;
+    }
+  }, duration * step);
+}
 
 document.getElementById("open-btn").onclick = () => {
   cover.classList.add("hidden");
   app.classList.remove("hidden");
+  bgAudio.play().then(() => {
+    bgFadeTimer = fadeIn(bgAudio, bgFadeTimer, 0.55, 2200);
+  }).catch(() => {});
 };
 
 const tabs = document.querySelectorAll(".tab");
@@ -13,40 +51,22 @@ const np = document.getElementById("now-playing");
 const audio = document.getElementById("audio");
 const eq = document.getElementById("eq");
 
-let musicStarted = false;
-let fadeTimer;
-
-function fadeIn(el, duration = 2500) {
-  clearInterval(fadeTimer);
-  el.volume = 0;
-  const step = 0.04;
-  const interval = duration * step;
-  fadeTimer = setInterval(() => {
-    if (el.volume + step >= 1) {
-      el.volume = 1;
-      clearInterval(fadeTimer);
-    } else {
-      el.volume += step;
-    }
-  }, interval);
-}
-
 function playTrack(btn, jumpToStart = true) {
+  fadeOutBg();
   tracks.forEach(t => t.classList.remove("active"));
   btn.classList.add("active");
   np.textContent = btn.dataset.title;
-
   if (!btn.dataset.src) return;
 
   const start = jumpToStart ? Number(btn.dataset.start || 0) : 0;
-  const sameFile = audio.src.endsWith(btn.dataset.src);
-
   const go = () => {
     audio.currentTime = start;
-    audio.play().then(() => fadeIn(audio)).catch(() => {});
+    audio.play().then(() => {
+      fadeTimer = fadeIn(audio, fadeTimer, 1, 2500);
+    }).catch(() => {});
   };
 
-  if (!sameFile) {
+  if (!audio.src.endsWith(btn.dataset.src)) {
     audio.src = btn.dataset.src;
     audio.addEventListener("loadedmetadata", go, { once: true });
   } else {
@@ -61,9 +81,12 @@ tabs.forEach(btn => {
     btn.classList.add("active");
     document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
 
-    if (btn.dataset.tab === "music" && !musicStarted) {
-      musicStarted = true;
-      playTrack(tracks[0], true);
+    if (btn.dataset.tab === "music") {
+      fadeOutBg();
+      if (!musicStarted) {
+        musicStarted = true;
+        playTrack(tracks[0], true);
+      }
     }
   };
 });
@@ -95,7 +118,11 @@ let boomed = opened.size === 4;
 function updateGifts() {
   count.textContent = opened.size;
   barFill.style.width = `${(opened.size / 4) * 100}%`;
-  gifts.forEach(g => g.classList.toggle("opened", opened.has(g.dataset.id)));
+  gifts.forEach(g => {
+    const isOpen = opened.has(g.dataset.id);
+    g.classList.toggle("opened", isOpen);
+    g.querySelector("span").textContent = isOpen ? "opened" : "open";
+  });
   done.classList.toggle("hidden", opened.size < 4);
 }
 updateGifts();
@@ -155,7 +182,7 @@ const canvas = document.getElementById("sky");
 const ctx = canvas.getContext("2d");
 const snowBtn = document.getElementById("snow-btn");
 
-let w, h, stars, flakes;
+let w, h, flakes;
 let confetti = [];
 let snow = true;
 let wind = 0;
@@ -164,28 +191,22 @@ let windTo = 0;
 function resize() {
   w = canvas.width = innerWidth;
   h = canvas.height = innerHeight;
-  stars = Array.from({ length: 55 }, () => ({
-    x: Math.random() * w,
-    y: Math.random() * h * 0.65,
-    r: Math.random() * 1.2 + 0.3,
-    p: Math.random() * Math.PI * 2
-  }));
-  flakes = Array.from({ length: 85 }, () => {
+  flakes = Array.from({ length: 75 }, () => {
     const d = Math.random();
     return {
       x: Math.random() * w,
       y: Math.random() * h,
-      r: d * 2 + 0.6,
-      s: d * 0.8 + 0.25,
-      dx: (Math.random() - 0.5) * 0.35,
-      a: d * 0.55 + 0.25
+      r: d * 1.9 + 0.6,
+      s: d * 0.75 + 0.25,
+      dx: (Math.random() - 0.5) * 0.3,
+      a: d * 0.5 + 0.15
     };
   });
 }
 
 function burst() {
-  const colors = ["#ffe296", "#ffa8c0", "#a8e4ff", "#ffffff"];
-  for (let i = 0; i < 65; i++) {
+  const colors = ["#9ec5f8", "#f0b8cc", "#bfe0ff", "#e6eef8"];
+  for (let i = 0; i < 60; i++) {
     confetti.push({
       x: w / 2,
       y: h / 2,
@@ -199,24 +220,16 @@ function burst() {
 }
 
 addEventListener("mousemove", e => {
-  windTo = (e.clientX / innerWidth - 0.5) * 1.3;
+  windTo = (e.clientX / innerWidth - 0.5) * 1.2;
 });
 
-function loop(t) {
+function loop() {
   ctx.clearRect(0, 0, w, h);
   wind += (windTo - wind) * 0.03;
 
-  for (const s of stars) {
-    const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.002 + s.p));
-    ctx.fillStyle = `rgba(255, 248, 225, ${a})`;
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
   if (snow) {
     for (const f of flakes) {
-      ctx.fillStyle = `rgba(255, 255, 255, ${f.a})`;
+      ctx.fillStyle = `rgba(220, 234, 250, ${f.a})`;
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       ctx.fill();
